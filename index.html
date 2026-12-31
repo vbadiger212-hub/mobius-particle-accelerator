@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Möbius Strip Particle Accelerator</title>
+  <style>
+    :root {
+      --bg: #080d18;
+      --card: #101829;
+      --border: #1e293b;
+      --fg: #f1f5f9;
+      --muted: #94a3b8;
+      --cyan: #38bdf8;
+      --amber: #fbbf24;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 0;
+      background: radial-gradient(circle at top center, #132238 0%, var(--bg) 55%);
+      color: var(--fg);
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      line-height: 1.55;
+      min-height: 100vh;
+    }
+    .wrap {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 36px 20px 56px;
+    }
+    .eyebrow {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--cyan);
+      margin-bottom: 10px;
+    }
+    h1 {
+      font-size: clamp(28px, 5vw, 42px);
+      line-height: 1.12;
+      margin: 0 0 12px;
+      letter-spacing: -0.02em;
+    }
+    .lead {
+      color: var(--muted);
+      font-size: 16px;
+      max-width: 68ch;
+      margin: 0 0 22px;
+    }
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 26px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 11px 16px;
+      border-radius: 9px;
+      font-size: 14px;
+      font-weight: 600;
+      text-decoration: none;
+      border: 1px solid var(--border);
+      transition: transform 0.12s, border-color 0.15s, background 0.15s;
+    }
+    .btn:hover { transform: translateY(-1px); }
+    .btn-primary {
+      background: var(--cyan);
+      color: #082f49;
+      border-color: var(--cyan);
+    }
+    .btn-secondary {
+      background: var(--card);
+      color: var(--fg);
+      border-color: #334155;
+    }
+    .btn-secondary:hover { border-color: var(--cyan); }
+    .hero-img {
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: #0b1120;
+      margin-bottom: 26px;
+    }
+    .hero-img img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 14px;
+      margin-bottom: 24px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px;
+      text-decoration: none;
+      color: inherit;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      transition: border-color 0.15s, transform 0.12s;
+    }
+    .card:hover {
+      border-color: var(--cyan);
+      transform: translateY(-2px);
+    }
+    .card h2 {
+      font-size: 16px;
+      margin: 0;
+      color: var(--fg);
+    }
+    .card p {
+      margin: 0;
+      font-size: 13.5px;
+      color: var(--muted);
+    }
+    .tag {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 11px;
+      color: var(--amber);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+    .note {
+      background: rgba(16, 24, 41, 0.7);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--amber);
+      border-radius: 8px;
+      padding: 14px 16px;
+      font-size: 13.5px;
+      color: var(--muted);
+    }
+    .note strong { color: var(--fg); }
+    footer {
+      margin-top: 28px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="eyebrow">Topology × High-Energy Physics Concept</div>
+    <h1>Möbius Strip Particle Accelerator</h1>
+    <p class="lead">
+      A curiosity-driven thought experiment exploring what happens if you take a Möbius strip,
+      keep slicing it down its centerline toward Cantor dust, and imagine it as a head-on particle collider.
+    </p>
+
+    <div class="actions">
+      <a class="btn btn-primary" href="./Mobius_Strip_Particle_Accelerator.pdf" target="_blank" rel="noopener">Open / Download PDF (4 Pages)</a>
+      <a class="btn btn-secondary" href="./mobius_accelerator_3d.html">Launch 3D Accelerator →</a>
+      <a class="btn btn-secondary" href="./mobius_strip.html">Launch Infinite-Cut Möbius →</a>
+    </div>
+
+    <div class="hero-img">
+      <img src="./concept_render.jpg" alt="Möbius Strip Particle Accelerator Concept Render" />
+    </div>
+
+    <div class="grid">
+      <a class="card" href="./Mobius_Strip_Particle_Accelerator.pdf" target="_blank" rel="noopener">
+        <span class="tag">PDF Brief · 1.2 MB</span>
+        <h2>Full 4-Page Technical Summary</h2>
+        <p>Parametric equations, 720° normal-vector flip, Cantor cut scaling table, collision chamber schematic, and real-world E = mc² collision outcomes.</p>
+      </a>
+      <a class="card" href="./mobius_accelerator_3d.html">
+        <span class="tag">Interactive 3D Model</span>
+        <h2>Möbius Collider &amp; Collision Chamber</h2>
+        <p>Orbit &amp; zoom around 12 magnet collars, toggle 6 particle species (p⁺, e⁻, e⁺, Pb, γ, α), subdivide conduits, enable X-Ray, and watch head-on hits.</p>
+      </a>
+      <a class="card" href="./mobius_strip.html">
+        <span class="tag">Interactive 3D Math</span>
+        <h2>Infinite-Cut Möbius Strip</h2>
+        <p>Slide half-twists (0–4), trace the 720° flip with a normal vector, and keep slicing down the centerline indefinitely with animated slice waves.</p>
+      </a>
+    </div>
+
+    <div class="note">
+      <strong>Reality check:</strong> This is a conceptual and visual exploration — not a claim of a buildable LHC replacement.
+      Real vacuum pipes can't be subdivided infinitely, magnets can't bend neutral photons (γ), and running all 6 particle types
+      together in one twisted shared pipe isn't practical. Interestingly, related ideas like <strong>Siberian Snake</strong> spin-flipping magnets,
+      Möbius-lattice optics, and figure-8 rings do appear in real accelerator physics.
+    </div>
+
+    <footer>
+      Created as an open visual &amp; physics exploration. Concept render, interactive 3D visualizations, and PDF compiled with AI assistance (Antigravity).
+    </footer>
+  </div>
+</body>
+</html>

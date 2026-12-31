@@ -1,0 +1,1224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Möbius Particle Accelerator — Opposite Collision Chamber</title>
+  
+  <style>
+    :root {
+      --background: #0b1120;
+      --card: #111827;
+      --card-border: #1e293b;
+      --border: #334155;
+      --foreground: #f1f5f9;
+      --muted-foreground: #94a3b8;
+      --primary: #38bdf8;
+      --primary-foreground: #082f49;
+      --chart-1: #38bdf8;
+      --chart-2: #fbbf24;
+      --chart-3: #2dd4bf;
+      --chart-4: #fb7185;
+      --chart-5: #a78bfa;
+      --chart-6: #4ade80;
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--background);
+      color: var(--foreground);
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-size: 14px;
+      -webkit-font-smoothing: antialiased;
+    }
+    .page-shell {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 20px 16px 28px;
+    }
+    .top-nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+      font-size: 13px;
+    }
+    .top-nav a {
+      color: var(--primary);
+      text-decoration: none;
+      font-weight: 500;
+    }
+    .top-nav a:hover { text-decoration: underline; }
+    .viewer-card {
+      background: var(--card);
+      border: 1px solid var(--card-border);
+      border-radius: 14px;
+      padding: 14px 16px;
+    }
+    /* Utility subset replacing external Tailwind script */
+    .flex { display: flex; }
+    .flex-wrap { flex-wrap: wrap; }
+    .items-center { align-items: center; }
+    .justify-between { justify-content: space-between; }
+    .gap-1 { gap: 4px; }
+    .gap-1\.5 { gap: 6px; }
+    .gap-2 { gap: 8px; }
+    .gap-x-2 { column-gap: 8px; }
+    .gap-x-2\.5 { column-gap: 10px; }
+    .gap-x-3 { column-gap: 12px; }
+    .gap-y-1 { row-gap: 4px; }
+    .gap-y-1\.5 { row-gap: 6px; }
+    .gap-y-2 { row-gap: 8px; }
+    .space-y-1\.5 > * + * { margin-top: 8px; }
+    .space-y-2 > * + * { margin-top: 10px; }
+    .py-0\.5 { padding-top: 4px; padding-bottom: 4px; }
+    .py-1 { padding-top: 5px; padding-bottom: 5px; }
+    .py-1\.5 { padding-top: 6px; padding-bottom: 6px; }
+    .px-2 { padding-left: 9px; padding-right: 9px; }
+    .px-2\.5 { padding-left: 11px; padding-right: 11px; }
+    .pb-0\.5 { padding-bottom: 4px; }
+    .pb-1 { padding-bottom: 6px; }
+    .pb-1\.5 { padding-bottom: 8px; }
+    .pb-2 { padding-bottom: 10px; }
+    .pt-1\.5 { padding-top: 8px; }
+    .pt-2 { padding-top: 10px; }
+    .p-0 { padding: 0; }
+    .m-0 { margin: 0; }
+    .w-full { width: 100%; }
+    .w-2 { width: 8px; }
+    .h-2 { height: 8px; }
+    .w-3 { width: 14px; }
+    .w-7 { width: 32px; }
+    .w-16 { width: 72px; }
+    .w-20 { width: 92px; }
+    .min-w-0 { min-width: 0; }
+    .shrink-0 { flex-shrink: 0; }
+    .block { display: block; }
+    .inline-block { display: inline-block; }
+    .hidden { display: none !important; }
+    .relative { position: relative; }
+    .absolute { position: absolute; }
+    .top-2 { top: 10px; }
+    .bottom-2 { bottom: 10px; }
+    .left-2\.5 { left: 12px; }
+    .right-2\.5 { right: 12px; }
+    .overflow-hidden { overflow: hidden; }
+    .overflow-x-auto { overflow-x: auto; }
+    .whitespace-nowrap { white-space: nowrap; }
+    .rounded { border-radius: 6px; }
+    .rounded-md { border-radius: 7px; }
+    .rounded-lg { border-radius: 10px; }
+    .rounded-full { border-radius: 9999px; }
+    .border { border: 1px solid var(--card-border); }
+    .border-b { border-bottom: 1px solid var(--card-border); }
+    .border-t { border-top: 1px solid var(--card-border); }
+    .text-xs { font-size: 12px; line-height: 1.35; }
+    .font-medium { font-weight: 500; }
+    .font-mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+    .text-center { text-align: center; }
+    .pointer-events-none { pointer-events: none; }
+    .opacity-0 { opacity: 0; }
+    .opacity-75 { opacity: 0.75; }
+    .opacity-90 { opacity: 0.92; }
+    .transition-colors { transition: background-color 0.15s, border-color 0.15s, color 0.15s; }
+    .transition-opacity { transition: opacity 0.25s; }
+    .bg-black\/55 { background: rgba(0, 0, 0, 0.58); }
+    .bg-black\/60 { background: rgba(0, 0, 0, 0.64); }
+    .bg-black\/65 { background: rgba(0, 0, 0, 0.70); }
+    .border-white\/15 { border-color: rgba(255, 255, 255, 0.16); }
+    .border-white\/20 { border-color: rgba(255, 255, 255, 0.22); }
+    .text-sky-200 { color: #bae6fd; }
+    .text-amber-200 { color: #fde68a; }
+    .text-slate-300\/80 { color: rgba(203, 213, 225, 0.85); }
+    .text-white { color: #ffffff; }
+    
+    .bg-\[var\(--card\)\] { background: var(--card); }
+    .border-\[var\(--card-border\)\] { border-color: var(--card-border); }
+    .text-\[var\(--foreground\)\] { color: var(--foreground); }
+    .text-\[var\(--muted-foreground\)\] { color: var(--muted-foreground); }
+    button { cursor: pointer; background: transparent; font-family: inherit; }
+    button:disabled { opacity: 0.4; cursor: not-allowed; }
+    input[type="range"] { accent-color: var(--primary); cursor: pointer; }
+    canvas#scene { width: 100%; height: 480px; }
+    @media (max-width: 640px) {
+      .page-shell { padding: 12px 10px 20px; }
+      .viewer-card { padding: 10px 11px; }
+      canvas#scene { height: 340px; }
+    }
+  </style>
+
+  <style>
+    canvas {
+      touch-action: none;
+      cursor: grab;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+    canvas:active {
+      cursor: grabbing;
+    }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+<body>
+<div class="page-shell"><div class="top-nav"><a href="./index.html">← Back to overview</a><div style="display:flex;gap:14px;"><a href="./Mobius_Strip_Particle_Accelerator.pdf">PDF Report</a><a href="./mobius_strip.html">Infinite-Cut Möbius →</a></div></div><div class="viewer-card">
+  <div class="py-1.5 space-y-1.5 min-w-0">
+    <!-- Row 1: Primary Controls -->
+    <div class="flex flex-wrap items-center justify-between gap-x-2 gap-y-1.5 pb-1.5 border-b border-[var(--card-border)] text-xs">
+      <label class="flex items-center gap-1.5 text-[var(--muted-foreground)] min-w-0">
+        <span class="whitespace-nowrap">Beam</span>
+        <input
+          id="speed"
+          type="range"
+          min="0"
+          max="3"
+          step="0.1"
+          value="1.4"
+          class="w-16 sm:w-20 accent-[var(--primary)]"
+        />
+        <span id="speedVal" class="font-mono tabular-nums text-[var(--foreground)] w-7">1.4×</span>
+      </label>
+
+      <div class="flex flex-wrap items-center gap-1">
+        <button id="btnCollide" type="button" class="px-2 py-0.5 rounded-md border text-xs font-medium transition-colors" title="Fire every active particle from both opposite directions into the Collision Chamber">
+          ⇄ Head-On
+        </button>
+        <button id="btnChamber" type="button" class="px-2 py-0.5 rounded-md border text-xs font-medium transition-colors" title="Zoom camera straight into the Opposite Collision Chamber">
+          Chamber
+        </button>
+        <button id="btnCut" type="button" class="px-2 py-0.5 rounded-md border text-xs font-medium transition-colors" title="Subdivide beam conduits along the Möbius centerline">
+          Cut +1
+        </button>
+        <button id="btnXray" type="button" class="px-2 py-0.5 rounded-md border text-xs font-medium transition-colors" title="Toggle cutaway X-ray shell">
+          X-Ray
+        </button>
+        <button id="btnReset" type="button" class="px-2 py-0.5 rounded-md border text-xs font-medium transition-colors" title="Reset camera, conduits, and particles">
+          Reset
+        </button>
+      </div>
+    </div>
+
+    <!-- Row 2: Particle species selector bar -->
+    <div id="particleBar" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5 text-xs"></div>
+
+    <!-- 3D Model Canvas -->
+    <div class="relative w-full overflow-hidden rounded-lg border border-[var(--card-border)]">
+      <canvas id="scene" class="block w-full "></canvas>
+      <div
+        id="energyBadge"
+        class="pointer-events-none absolute top-2 left-2.5 font-mono tabular-nums text-xs px-2 py-0.5 rounded bg-black/60 border border-white/15 text-sky-200"
+      >
+        ⇄ Head-On · 13.6 TeV
+      </div>
+      <div
+        id="countBadge"
+        class="pointer-events-none absolute top-2 right-2.5 font-mono tabular-nums text-xs px-2 py-0.5 rounded bg-black/60 border border-white/15 text-amber-200"
+      >
+        0 collisions
+      </div>
+      <div
+        id="eventBadge"
+        class="pointer-events-none absolute bottom-2 left-2.5 font-mono text-xs px-2 py-0.5 rounded bg-black/65 border border-white/20 text-white opacity-0 transition-opacity duration-200"
+      >
+        p⁺ ⇄ p⁺ collision
+      </div>
+      <div
+        id="hint"
+        class="pointer-events-none absolute bottom-2 right-2.5 text-xs text-slate-300/80"
+      >
+        Drag to orbit · Scroll to zoom
+      </div>
+    </div>
+
+    <!-- Compact technical footer -->
+    <div class="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 pt-1.5 border-t border-[var(--card-border)] text-xs">
+      <span id="activeLegend" class="font-medium text-[var(--foreground)]">Active: p⁺ Proton · Pb Lead Ion</span>
+      <span id="statusText" class="text-[var(--muted-foreground)] font-mono tabular-nums">Collision Zone u=0 · 4 conduits</span>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const canvas = document.getElementById('scene');
+      const ctx = canvas.getContext('2d');
+
+      const speedInput = document.getElementById('speed');
+      const speedVal = document.getElementById('speedVal');
+      const btnCollide = document.getElementById('btnCollide');
+      const btnChamber = document.getElementById('btnChamber');
+      const btnCut = document.getElementById('btnCut');
+      const btnXray = document.getElementById('btnXray');
+      const btnReset = document.getElementById('btnReset');
+      const particleBar = document.getElementById('particleBar');
+      const energyBadge = document.getElementById('energyBadge');
+      const countBadge = document.getElementById('countBadge');
+      const eventBadge = document.getElementById('eventBadge');
+      const activeLegend = document.getElementById('activeLegend');
+      const statusText = document.getElementById('statusText');
+      const hint = document.getElementById('hint');
+
+      const PARTICLES = [
+        { id: 'proton',   symbol: 'p⁺', name: 'Proton',   color: [56, 212, 255],  hex: '#38d4ff', dir:  1, speedMul: 1.00, size: 2.8, tailLen: 0.088, tevPerX: 9.7 },
+        { id: 'electron', symbol: 'e⁻', name: 'Electron', color: [52, 211, 153],  hex: '#34d399', dir:  1, speedMul: 1.38, size: 2.2, tailLen: 0.110, tevPerX: 0.8 },
+        { id: 'positron', symbol: 'e⁺', name: 'Positron', color: [251, 113, 133], hex: '#fb7185', dir: -1, speedMul: 1.38, size: 2.2, tailLen: 0.110, tevPerX: 0.8 },
+        { id: 'lead',     symbol: 'Pb', name: 'Lead Ion', color: [255, 184, 62],  hex: '#ffb83e', dir: -1, speedMul: 0.72, size: 4.0, tailLen: 0.070, tevPerX: 16.5 },
+        { id: 'photon',   symbol: 'γ',  name: 'Photon',   color: [196, 181, 253], hex: '#c4b5fd', dir:  1, speedMul: 1.75, size: 2.0, tailLen: 0.132, tevPerX: 2.1 },
+        { id: 'alpha',    symbol: 'α',  name: 'Alpha',    color: [251, 146, 60],  hex: '#fb923c', dir: -1, speedMul: 0.84, size: 3.4, tailLen: 0.076, tevPerX: 5.4 },
+      ];
+
+      // State
+      let activeIds = new Set(['proton', 'lead']);
+      let beamSpeed = 1.4;
+      let headOnMode = true;   // Every active particle fires from BOTH sides into u = 0!
+      let chamberView = false; // Zoomed right into the Opposite Collision Chamber
+      let cutLevel = 1;
+      let isXray = false;
+
+      // Camera state (supports smooth pan to the Collision Chamber at (R, 0, 0)!)
+      const R = 1.65;
+      const W = 0.44;
+      const COLLAR_COUNT = 12;
+
+      let yaw = -0.45;
+      let pitch = 0.40;
+      let targetYaw = yaw;
+      let targetPitch = pitch;
+      let zoom = 1.0;
+      let targetZoom = 1.0;
+      let camCenter = [0, 0, 0];
+      let targetCenter = [0, 0, 0];
+
+      let isDragging = false;
+      let lastX = 0;
+      let lastY = 0;
+      let userInteracted = false;
+
+      // Simulation & Collision Chamber FX
+      let beamPhase = 0;
+      let totalCollisions = 0;
+      let collisionFlash = 0;
+      let collisionColor = [125, 211, 252];
+      let shockwave = 0; // 0..1 expanding ring inside chamber
+      let eventTimer = 0;
+      const lastHitCycle = {};
+      const sparks = [];
+      const detectorTracks = []; // Helical curved tracks inside barrel detector!
+
+      let isLight = document.documentElement.classList.contains('light');
+      window.addEventListener('themechange', () => {
+        isLight = document.documentElement.classList.contains('light');
+      });
+
+      const SUP = { '0': '⁰', '1': '¹', '2': '²', '3': '³', '4': '⁴', '5': '⁵', '6': '⁶', '7': '⁷', '8': '⁸', '9': '⁹' };
+      function toSup(n) {
+        return String(n).split('').map((c) => SUP[c] || c).join('');
+      }
+      function formatConduits(k) {
+        const exp = k + 1;
+        return exp <= 10 ? String(Math.pow(2, exp)) : `2${toSup(exp)}`;
+      }
+      function activeSpecies() {
+        return PARTICLES.filter((p) => activeIds.has(p.id));
+      }
+
+      function buildParticleBar() {
+        particleBar.innerHTML = '';
+        for (const p of PARTICLES) {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.dataset.pid = p.id;
+          btn.className = 'shrink-0 flex items-center gap-1.5 px-2 py-0.5 rounded-full border text-xs font-medium transition-colors whitespace-nowrap';
+          const dot = document.createElement('span');
+          dot.className = 'inline-block w-2 h-2 rounded-full';
+          dot.style.backgroundColor = p.hex;
+          btn.appendChild(dot);
+          const lbl = document.createElement('span');
+          lbl.textContent = `${p.symbol} ${p.name}`;
+          btn.appendChild(lbl);
+          btn.addEventListener('click', () => {
+            if (activeIds.has(p.id)) {
+              activeIds.delete(p.id);
+            } else {
+              activeIds.add(p.id);
+            }
+            styleParticleBar();
+            updateReadout();
+          });
+          particleBar.appendChild(btn);
+        }
+
+        const allBtn = document.createElement('button');
+        allBtn.type = 'button';
+        allBtn.id = 'btnAll';
+        allBtn.className = 'shrink-0 px-2 py-0.5 rounded-full border text-xs font-medium transition-colors whitespace-nowrap';
+        allBtn.addEventListener('click', () => {
+          if (activeIds.size === PARTICLES.length) {
+            activeIds = new Set(['proton', 'lead']);
+          } else {
+            activeIds = new Set(PARTICLES.map((p) => p.id));
+          }
+          styleParticleBar();
+          updateReadout();
+        });
+        particleBar.appendChild(allBtn);
+        styleParticleBar();
+      }
+
+      function styleParticleBar() {
+        for (const p of PARTICLES) {
+          const btn = particleBar.querySelector(`[data-pid="${p.id}"]`);
+          if (!btn) continue;
+          const on = activeIds.has(p.id);
+          btn.style.backgroundColor = on ? `${p.hex}26` : 'transparent';
+          btn.style.borderColor = on ? p.hex : 'var(--card-border)';
+          btn.style.color = on ? 'var(--foreground)' : 'var(--muted-foreground)';
+        }
+        const allBtn = document.getElementById('btnAll');
+        if (allBtn) {
+          const isAll = activeIds.size === PARTICLES.length;
+          allBtn.textContent = isAll ? 'Default' : 'All 6';
+          allBtn.style.backgroundColor = isAll ? 'var(--primary)' : 'transparent';
+          allBtn.style.borderColor = isAll ? 'var(--primary)' : 'var(--card-border)';
+          allBtn.style.color = isAll ? 'var(--primary-foreground)' : 'var(--muted-foreground)';
+        }
+      }
+
+      function styleButtons() {
+        const setBtn = (btn, active) => {
+          btn.style.background = active ? 'var(--primary)' : 'transparent';
+          btn.style.color = active ? 'var(--primary-foreground)' : 'var(--muted-foreground)';
+          btn.style.borderColor = active ? 'var(--primary)' : 'var(--card-border)';
+        };
+        setBtn(btnCollide, headOnMode);
+        setBtn(btnChamber, chamberView);
+        setBtn(btnCut, false);
+        btnCut.style.color = 'var(--foreground)';
+        btnCut.style.borderColor = 'var(--border)';
+        setBtn(btnXray, isXray);
+        setBtn(btnReset, false);
+      }
+
+      function updateReadout() {
+        speedVal.textContent = `${beamSpeed.toFixed(1)}×`;
+        const active = activeSpecies();
+        const cond = formatConduits(cutLevel);
+        countBadge.textContent = `${totalCollisions.toLocaleString('en-US')} collisions`;
+        statusText.textContent = chamberView
+          ? `Inside Chamber u=0 · ${cond} conduits`
+          : `Collision Zone u=0 · ${cond} conduits`;
+
+        if (active.length === 0) {
+          energyBadge.textContent = '0 species · Select beams';
+          activeLegend.textContent = 'Active: none';
+          return;
+        }
+        const maxTev = Math.max(...active.map((p) => p.tevPerX)) * beamSpeed * (headOnMode ? 2 : 1);
+        const modeTag = headOnMode ? '⇄ Head-On' : '↻ Single-dir';
+        energyBadge.textContent = beamSpeed <= 0.05
+          ? `${modeTag} · Standby`
+          : `${modeTag} · ${maxTev.toFixed(1)} TeV CM`;
+        activeLegend.textContent = active.length <= 3
+          ? `Active: ${active.map((p) => `${p.symbol} ${p.name}`).join(' · ')}`
+          : `Active: ${active.map((p) => p.symbol).join(' · ')}`;
+      }
+
+      function applyCameraMode() {
+        if (chamberView) {
+          targetCenter = [R, 0, 0];
+          targetYaw = -0.35;
+          targetPitch = 0.24;
+          targetZoom = 2.05;
+        } else {
+          targetCenter = [0, 0, 0];
+          targetYaw = -0.45;
+          targetPitch = 0.40;
+          targetZoom = 1.0;
+        }
+      }
+
+      // 3D Vector Math
+      function normalize(v) {
+        const l = Math.hypot(v[0], v[1], v[2]) || 1;
+        return [v[0] / l, v[1] / l, v[2] / l];
+      }
+      function cross(a, b) {
+        return [
+          a[1] * b[2] - a[2] * b[1],
+          a[2] * b[0] - a[0] * b[2],
+          a[0] * b[1] - a[1] * b[0],
+        ];
+      }
+      function dot(a, b) {
+        return a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
+      }
+      function toCamSpace(p) {
+        const x0 = p[0] - camCenter[0];
+        const y0 = p[1] - camCenter[1];
+        const z0 = p[2] - camCenter[2];
+        const cy = Math.cos(yaw), sy = Math.sin(yaw);
+        const cp = Math.cos(pitch), sp = Math.sin(pitch);
+        const x1 = x0 * cy - y0 * sy;
+        const y1 = x0 * sy + y0 * cy;
+        return [x1, y1 * cp - z0 * sp, y1 * sp + z0 * cp];
+      }
+      function rotateVec(v) {
+        const cy = Math.cos(yaw), sy = Math.sin(yaw);
+        const cp = Math.cos(pitch), sp = Math.sin(pitch);
+        const x1 = v[0] * cy - v[1] * sy;
+        const y1 = v[0] * sy + v[1] * cy;
+        return [x1, y1 * cp - v[2] * sp, y1 * sp + v[2] * cp];
+      }
+
+      function mobiusFrame(u) {
+        const theta = 0.5 * u;
+        const ct = Math.cos(theta), st = Math.sin(theta);
+        const cu = Math.cos(u), su = Math.sin(u);
+        const C = [R * cu, R * su, 0];
+        const B = [ct * cu, ct * su, st];
+        const T = normalize([-su, cu, 0]);
+        const N = normalize(cross(T, B));
+        return { C, B, N, T };
+      }
+      function mobiusPos(u, v, h) {
+        const f = mobiusFrame(u);
+        return [
+          f.C[0] + f.B[0] * v + f.N[0] * h,
+          f.C[1] + f.B[1] * v + f.N[1] * h,
+          f.C[2] + f.B[2] * v + f.N[2] * h,
+        ];
+      }
+      function project(pCam, cx, cy, scale) {
+        const camDist = 5.2 / zoom;
+        const z = pCam[2] + camDist;
+        const f = scale / Math.max(0.32, z);
+        return [cx + pCam[0] * f, cy - pCam[1] * f, pCam[2], f];
+      }
+      function resizeCanvas() {
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        const rect = canvas.getBoundingClientRect();
+        const w = Math.max(100, Math.round(rect.width));
+        const h = Math.max(100, Math.round(rect.height));
+        if (canvas.width !== Math.round(w * dpr) || canvas.height !== Math.round(h * dpr)) {
+          canvas.width = Math.round(w * dpr);
+          canvas.height = Math.round(h * dpr);
+        }
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        return { w, h };
+      }
+      function rgba(c, a) {
+        return `rgba(${Math.round(c[0])},${Math.round(c[1])},${Math.round(c[2])},${a})`;
+      }
+      function shadeMetallic(normalView, baseCol, specPower, specBoost, light1, light2) {
+        const d1 = Math.max(0, dot(normalView, light1));
+        const d2 = Math.max(0, dot(normalView, light2));
+        const h1 = normalize([light1[0], light1[1], light1[2] - 1]);
+        const spec = Math.pow(Math.max(0, dot(normalView, h1)), specPower);
+        const mult = 0.24 + d1 * 0.78 + d2 * 0.28;
+        return [
+          Math.min(255, baseCol[0] * mult + spec * specBoost),
+          Math.min(255, baseCol[1] * mult + spec * specBoost),
+          Math.min(255, baseCol[2] * mult + spec * specBoost),
+        ];
+      }
+
+      function getConduitAssignments(k) {
+        const active = activeSpecies();
+        const visK = Math.min(k, 4);
+        const minCount = 1 << (visK + 1);
+        const count = Math.max(minCount, active.length);
+        const span = W - 0.055;
+        const list = [];
+        for (let i = 0; i < count; i++) {
+          const t = count === 1 ? 0 : (i / (count - 1)) * 2 - 1;
+          list.push({
+            v: t * span,
+            h: (i % 4 < 2 ? 1 : -1) * 0.032,
+            species: active.length > 0 ? active[i % active.length] : null,
+            slotIdx: i,
+          });
+        }
+        return list;
+      }
+
+      function collarProfile(vHalf, hHalf, cornerR, segsPerCorner = 2) {
+        const pts = [];
+        const corners = [
+          { cv: vHalf - cornerR, ch: hHalf - cornerR, a0: 0 },
+          { cv: -vHalf + cornerR, ch: hHalf - cornerR, a0: Math.PI * 0.5 },
+          { cv: -vHalf + cornerR, ch: -hHalf + cornerR, a0: Math.PI },
+          { cv: vHalf - cornerR, ch: -hHalf + cornerR, a0: Math.PI * 1.5 },
+        ];
+        for (const c of corners) {
+          for (let i = 0; i <= segsPerCorner; i++) {
+            const a = c.a0 + (i / segsPerCorner) * (Math.PI * 0.5);
+            pts.push([c.cv + Math.cos(a) * cornerR, c.ch + Math.sin(a) * cornerR]);
+          }
+        }
+        return pts;
+      }
+
+      const outerCollarProf = collarProfile(W + 0.145, 0.215, 0.065, 2);
+      const innerCollarProf = collarProfile(W + 0.10, 0.155, 0.045, 1);
+
+      const MAT_STEEL = [118, 128, 142];
+      const MAT_DARK_STEEL = [64, 72, 84];
+      const MAT_COPPER = [194, 118, 62];
+      const MAT_CRYO = [175, 218, 240];
+      const MAT_AMBER_BOX = [225, 168, 42];
+      const MAT_DETECTOR_GLASS = [56, 189, 248];
+
+      function drawCavernBackdrop(w, h, cx, cy, scale) {
+        const bg = ctx.createRadialGradient(cx, cy - h * 0.05, 10, cx, cy, Math.max(w, h) * 0.78);
+        bg.addColorStop(0, isLight ? '#243140' : '#1a2534');
+        bg.addColorStop(0.55, isLight ? '#151d28' : '#0f1621');
+        bg.addColorStop(1, '#070b11');
+        ctx.fillStyle = bg;
+        ctx.fillRect(0, 0, w, h);
+
+        if (!chamberView) {
+          ctx.save();
+          ctx.strokeStyle = 'rgba(148, 163, 184, 0.07)';
+          ctx.lineWidth = 1.2;
+          for (let r = 0; r < 5; r++) {
+            ctx.beginPath();
+            ctx.ellipse(cx, cy + h * 0.18, w * (0.38 + r * 0.11), h * (0.62 + r * 0.12), 0, Math.PI, Math.PI * 2);
+            ctx.stroke();
+          }
+          ctx.restore();
+        }
+
+        const floorZ = -1.22;
+        ctx.save();
+        ctx.strokeStyle = 'rgba(120, 160, 200, 0.10)';
+        ctx.lineWidth = 0.8;
+        const gSize = 3.2;
+        const steps = 6;
+        for (let i = -steps; i <= steps; i++) {
+          const t = (i / steps) * gSize;
+          const a1 = project(toCamSpace([t, -gSize, floorZ]), cx, cy, scale);
+          const a2 = project(toCamSpace([t, gSize, floorZ]), cx, cy, scale);
+          if (a1[2] < 4.5 && a2[2] < 4.5) {
+            ctx.beginPath(); ctx.moveTo(a1[0], a1[1]); ctx.lineTo(a2[0], a2[1]); ctx.stroke();
+          }
+          const b1 = project(toCamSpace([-gSize, t, floorZ]), cx, cy, scale);
+          const b2 = project(toCamSpace([gSize, t, floorZ]), cx, cy, scale);
+          if (b1[2] < 4.5 && b2[2] < 4.5) {
+            ctx.beginPath(); ctx.moveTo(b1[0], b1[1]); ctx.lineTo(b2[0], b2[1]); ctx.stroke();
+          }
+        }
+        ctx.restore();
+
+        // Ambient glow cast directly under the Opposite Collision Chamber!
+        const chCtr = project(toCamSpace([R, 0, floorZ]), cx, cy, scale);
+        const glowR = Math.min(w, h) * (chamberView ? 0.55 : 0.28);
+        const pool = ctx.createRadialGradient(chCtr[0], chCtr[1], 4, chCtr[0], chCtr[1], glowR);
+        pool.addColorStop(0, rgba(collisionColor, 0.22 + collisionFlash * 0.16));
+        pool.addColorStop(1, 'rgba(0,0,0,0)');
+        ctx.fillStyle = pool;
+        ctx.beginPath();
+        ctx.ellipse(chCtr[0], chCtr[1], glowR, glowR * 0.42, 0, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      // Build the iconic Opposite Collision Chamber Detector at u = 0!
+      function pushCollisionChamber(drawList, cx, cy, scale, light1, light2) {
+        const halfY = 0.42; // chamber extends along T(0) = Y axis
+        const rOuter = 0.72;
+        const rInner = 0.56;
+        const segs = 16;
+
+        // Cylindrical barrel rings (endcaps + mid tracker rings)
+        const rings = [
+          { y: -halfY, r: rOuter, col: MAT_STEEL, lw: 2.3, alpha: isXray ? 0.45 : 0.92 },
+          { y:  halfY, r: rOuter, col: MAT_STEEL, lw: 2.3, alpha: isXray ? 0.45 : 0.92 },
+          { y: -halfY * 0.52, r: rOuter - 0.03, col: MAT_COPPER, lw: 1.8, alpha: 0.78 },
+          { y:  halfY * 0.52, r: rOuter - 0.03, col: MAT_COPPER, lw: 1.8, alpha: 0.78 },
+          { y: 0, r: rInner, col: MAT_DETECTOR_GLASS, lw: 1.4, alpha: 0.65 + collisionFlash * 0.3 },
+        ];
+
+        for (const ring of rings) {
+          for (let i = 0; i < segs; i++) {
+            const a0 = (i / segs) * Math.PI * 2;
+            const a1 = ((i + 1) / segs) * Math.PI * 2;
+            const p0 = toCamSpace([R + Math.cos(a0) * ring.r, ring.y, Math.sin(a0) * ring.r]);
+            const p1 = toCamSpace([R + Math.cos(a1) * ring.r, ring.y, Math.sin(a1) * ring.r]);
+            drawList.push({
+              kind: 'line',
+              depth: (p0[2] + p1[2]) * 0.5 - 0.02,
+              s0: project(p0, cx, cy, scale),
+              s1: project(p1, cx, cy, scale),
+              color: rgba(ring.col, ring.alpha),
+              width: ring.lw * Math.min(1.35, Math.sqrt(zoom)),
+            });
+          }
+        }
+
+        // Translucent sapphire-glass barrel facets + longitudinal structural ribs
+        for (let i = 0; i < segs; i++) {
+          const a0 = (i / segs) * Math.PI * 2;
+          const a1 = ((i + 1) / segs) * Math.PI * 2;
+          const p0 = toCamSpace([R + Math.cos(a0) * rOuter, -halfY, Math.sin(a0) * rOuter]);
+          const p1 = toCamSpace([R + Math.cos(a0) * rOuter,  halfY, Math.sin(a0) * rOuter]);
+          const p2 = toCamSpace([R + Math.cos(a1) * rOuter,  halfY, Math.sin(a1) * rOuter]);
+          const p3 = toCamSpace([R + Math.cos(a1) * rOuter, -halfY, Math.sin(a1) * rOuter]);
+          const d = (p0[2] + p1[2] + p2[2] + p3[2]) * 0.25;
+
+          // Subtle glass wall sheen (stays transparent so you see ALL colliding particles inside!)
+          const glassA = chamberView ? 0.06 : 0.11;
+          drawList.push({
+            kind: 'quad',
+            depth: d + 0.01,
+            pts: [project(p0, cx, cy, scale), project(p1, cx, cy, scale), project(p2, cx, cy, scale), project(p3, cx, cy, scale)],
+            fill: rgba(MAT_DETECTOR_GLASS, glassA + collisionFlash * 0.06),
+            stroke: rgba(MAT_DETECTOR_GLASS, i % 2 === 0 ? 0.26 : 0.10),
+            lw: i % 4 === 0 ? 1.2 : 0.5,
+          });
+
+          // Every 4th structural steel rib
+          if (i % 4 === 0) {
+            drawList.push({
+              kind: 'line',
+              depth: (p0[2] + p1[2]) * 0.5 - 0.025,
+              s0: project(p0, cx, cy, scale),
+              s1: project(p1, cx, cy, scale),
+              color: 'rgba(203, 213, 225, 0.55)',
+              width: 1.8 * Math.min(1.3, Math.sqrt(zoom)),
+            });
+          }
+        }
+
+        // Expanding radial shockwave ring inside the detector chamber upon head-on hit!
+        if (shockwave > 0.01 && shockwave < 1.0) {
+          const swR = 0.08 + shockwave * 0.62;
+          const swAlpha = (1 - shockwave) * 0.92;
+          for (let i = 0; i < 20; i++) {
+            const a0 = (i / 20) * Math.PI * 2;
+            const a1 = ((i + 1) / 20) * Math.PI * 2;
+            const p0 = toCamSpace([R + Math.cos(a0) * swR, 0, Math.sin(a0) * swR]);
+            const p1 = toCamSpace([R + Math.cos(a1) * swR, 0, Math.sin(a1) * swR]);
+            drawList.push({
+              kind: 'line',
+              depth: (p0[2] + p1[2]) * 0.5 - 0.06,
+              s0: project(p0, cx, cy, scale),
+              s1: project(p1, cx, cy, scale),
+              color: rgba(collisionColor, swAlpha),
+              width: (3.2 * (1 - shockwave * 0.6)) * Math.min(1.4, Math.sqrt(zoom)),
+            });
+          }
+        }
+
+        // Curved magnetic-field detector tracks (CMS/ATLAS event display rays!)
+        for (let ti = 0; ti < detectorTracks.length; ti++) {
+          const tr = detectorTracks[ti];
+          const segCount = 6;
+          for (let s = 0; s < segCount; s++) {
+            const f0 = s / segCount;
+            const f1 = (s + 1) / segCount;
+            const r0 = f0 * tr.reach * rInner;
+            const r1 = f1 * tr.reach * rInner;
+            const ang0 = tr.angle + f0 * tr.curve;
+            const ang1 = tr.angle + f1 * tr.curve;
+            const p0 = toCamSpace([R + Math.cos(ang0) * r0, f0 * tr.yDrift, Math.sin(ang0) * r0]);
+            const p1 = toCamSpace([R + Math.cos(ang1) * r1, f1 * tr.yDrift, Math.sin(ang1) * r1]);
+            drawList.push({
+              kind: 'line',
+              depth: (p0[2] + p1[2]) * 0.5 - 0.055,
+              s0: project(p0, cx, cy, scale),
+              s1: project(p1, cx, cy, scale),
+              color: rgba(tr.color, tr.life * (1 - f0 * 0.45)),
+              width: (1.5 + tr.life * 1.1),
+            });
+          }
+        }
+
+        // Opposite-direction glowing chevron markers entering both ends of the chamber (⇄)
+        if (headOnMode) {
+          const chevPulse = 0.55 + 0.45 * Math.sin(performance.now() * 0.008);
+          for (const side of [-1, 1]) {
+            const yTip = side * (halfY + 0.14);
+            const yBack = side * (halfY + 0.28);
+            const pTip = toCamSpace([R, yTip, 0.26]);
+            const pL = toCamSpace([R - 0.12, yBack, 0.26]);
+            const pR = toCamSpace([R + 0.12, yBack, 0.26]);
+            const sTip = project(pTip, cx, cy, scale);
+            const c = side === 1 ? [56, 212, 255] : [255, 184, 62];
+            drawList.push({ kind: 'line', depth: pTip[2] - 0.06, s0: project(pL, cx, cy, scale), s1: sTip, color: rgba(c, chevPulse), width: 2.2 });
+            drawList.push({ kind: 'line', depth: pTip[2] - 0.06, s0: project(pR, cx, cy, scale), s1: sTip, color: rgba(c, chevPulse), width: 2.2 });
+          }
+        }
+      }
+
+      function draw() {
+        const { w, h } = resizeCanvas();
+        const cx = w / 2;
+        const cy = h / 2 + (chamberView ? 2 : 6);
+        const scale = Math.min(w, h) * 1.02;
+
+        drawCavernBackdrop(w, h, cx, cy, scale);
+
+        const light1 = normalize([0.45, 0.78, -0.58]);
+        const light2 = normalize([-0.68, -0.35, -0.55]);
+        const drawList = [];
+        const shellAlpha = isXray ? 0.22 : 0.92;
+        const collarAlpha = isXray ? 0.32 : 0.96;
+
+        // 1. Suspension cables (skip right in front of close-up chamber for clean view)
+        for (let c = 0; c < 4; c++) {
+          const u = (c / 4) * Math.PI * 2 + Math.PI / 4;
+          const pTop = mobiusPos(u, 0, 0.22);
+          const pAnchor = [pTop[0] * 1.08, pTop[1] * 1.08, 2.35];
+          const rA = toCamSpace(pTop);
+          const rB = toCamSpace(pAnchor);
+          drawList.push({
+            kind: 'line',
+            depth: (rA[2] + rB[2]) * 0.5 + 0.15,
+            s0: project(rA, cx, cy, scale),
+            s1: project(rB, cx, cy, scale),
+            color: 'rgba(160, 174, 192, 0.34)',
+            width: 1.3,
+          });
+        }
+
+        // 2. Inner vacuum ribbon, titanium rails, cryo pipes
+        const uSegs = 80;
+        const vSteps = 2;
+        for (let i = 0; i < uSegs; i++) {
+          const u0 = (i / uSegs) * Math.PI * 2;
+          const u1 = ((i + 1) / uSegs) * Math.PI * 2;
+          const uMid = (u0 + u1) * 0.5;
+          const fMid = mobiusFrame(uMid);
+          const nRot = rotateVec(fMid.N);
+          const flip = -nRot[2] < 0 ? -1 : 1;
+          const nView = [nRot[0] * flip, nRot[1] * flip, nRot[2] * flip];
+          const lit = shadeMetallic(nView, MAT_DARK_STEEL, 16, 48, light1, light2);
+
+          for (let j = 0; j < vSteps; j++) {
+            const v0 = -W + (j / vSteps) * (W * 2);
+            const v1 = -W + ((j + 1) / vSteps) * (W * 2);
+            const p0 = toCamSpace(mobiusPos(u0, v0, -0.02));
+            const p1 = toCamSpace(mobiusPos(u1, v0, -0.02));
+            const p2 = toCamSpace(mobiusPos(u1, v1, -0.02));
+            const p3 = toCamSpace(mobiusPos(u0, v1, -0.02));
+            drawList.push({
+              kind: 'quad',
+              depth: (p0[2] + p1[2] + p2[2] + p3[2]) * 0.25 + 0.03,
+              pts: [project(p0, cx, cy, scale), project(p1, cx, cy, scale), project(p2, cx, cy, scale), project(p3, cx, cy, scale)],
+              fill: rgba(lit, isXray ? 0.11 : 0.36),
+              stroke: 'rgba(148, 163, 184, 0.10)',
+              lw: 0.45,
+            });
+          }
+
+          for (const side of [-1, 1]) {
+            const vRail = side * (W + 0.09);
+            const r0 = toCamSpace(mobiusPos(u0, vRail, 0));
+            const r1 = toCamSpace(mobiusPos(u1, vRail, 0));
+            const railLit = shadeMetallic(nView, MAT_STEEL, 24, 90, light1, light2);
+            drawList.push({
+              kind: 'line',
+              depth: (r0[2] + r1[2]) * 0.5 - 0.01,
+              s0: project(r0, cx, cy, scale),
+              s1: project(r1, cx, cy, scale),
+              color: rgba(railLit, shellAlpha),
+              width: 3.1 * Math.min(1.4, Math.sqrt(zoom)),
+            });
+
+            const vCryo = side * (W + 0.145);
+            const c0 = toCamSpace(mobiusPos(u0, vCryo, 0.085));
+            const c1 = toCamSpace(mobiusPos(u1, vCryo, 0.085));
+            drawList.push({
+              kind: 'line',
+              depth: (c0[2] + c1[2]) * 0.5 - 0.02,
+              s0: project(c0, cx, cy, scale),
+              s1: project(c1, cx, cy, scale),
+              color: rgba(MAT_CRYO, isXray ? 0.32 : 0.68),
+              width: 1.55 * Math.min(1.3, Math.sqrt(zoom)),
+            });
+          }
+        }
+
+        // 3. Magnet Collar Rings (skip Collar 0 — replaced by the colossal Opposite Collision Chamber!)
+        for (let m = 1; m < COLLAR_COUNT; m++) {
+          const uCenter = (m / COLLAR_COUNT) * Math.PI * 2;
+          const isCopper = m % 2 === 1;
+          const halfThick = isCopper ? 0.055 : 0.072;
+          const baseMat = isCopper ? MAT_COPPER : MAT_STEEL;
+          const uA = uCenter - halfThick;
+          const uB = uCenter + halfThick;
+          const prof = isCopper ? innerCollarProf : outerCollarProf;
+
+          for (let i = 0; i < prof.length; i++) {
+            const j = (i + 1) % prof.length;
+            const [v0, h0] = prof[i];
+            const [v1, h1] = prof[j];
+            const p0 = toCamSpace(mobiusPos(uA, v0, h0));
+            const p1 = toCamSpace(mobiusPos(uB, v0, h0));
+            const p2 = toCamSpace(mobiusPos(uB, v1, h1));
+            const p3 = toCamSpace(mobiusPos(uA, v1, h1));
+            const e1 = [p1[0] - p0[0], p1[1] - p0[1], p1[2] - p0[2]];
+            const e2 = [p3[0] - p0[0], p3[1] - p0[1], p3[2] - p0[2]];
+            let fn = normalize(cross(e1, e2));
+            if (-fn[2] < 0) fn = [-fn[0], -fn[1], -fn[2]];
+            const lit = shadeMetallic(fn, baseMat, isCopper ? 28 : 20, isCopper ? 115 : 85, light1, light2);
+            drawList.push({
+              kind: 'quad',
+              depth: (p0[2] + p1[2] + p2[2] + p3[2]) * 0.25 - 0.015,
+              pts: [project(p0, cx, cy, scale), project(p1, cx, cy, scale), project(p2, cx, cy, scale), project(p3, cx, cy, scale)],
+              fill: rgba(lit, collarAlpha),
+              stroke: isCopper ? 'rgba(255, 205, 145, 0.22)' : 'rgba(15, 23, 42, 0.45)',
+              lw: 0.6,
+            });
+          }
+
+          if (!isCopper && m % 4 === 0) {
+            const boxP = toCamSpace(mobiusPos(uCenter, W + 0.16, -0.02));
+            const sBox = project(boxP, cx, cy, scale);
+            drawList.push({
+              kind: 'dot',
+              depth: boxP[2] - 0.04,
+              x: sBox[0], y: sBox[1],
+              r: Math.max(2.4, 0.038 * sBox[3]),
+              color: rgba(MAT_AMBER_BOX, isXray ? 0.5 : 0.96),
+              glow: 'rgba(251, 191, 36, 0.35)',
+            });
+          }
+        }
+
+        // 4. Dedicated Opposite Collision Chamber at u = 0!
+        pushCollisionChamber(drawList, cx, cy, scale, light1, light2);
+
+        // 5. Glowing Beam Conduits
+        const conduits = getConduitAssignments(cutLevel);
+        const beamSegs = conduits.length >= 16 ? 68 : 80;
+        const glowW = (conduits.length >= 16 ? 2.1 : 3.6) * Math.min(1.4, Math.sqrt(zoom));
+        const coreW = (conduits.length >= 16 ? 0.85 : 1.3) * Math.min(1.4, Math.sqrt(zoom));
+        const glowAlpha = conduits.length >= 16 ? 0.15 : 0.23;
+
+        for (const c of conduits) {
+          const col = c.species ? c.species.color : [100, 116, 139];
+          const trackAlpha = c.species ? (isXray ? 0.88 : 0.72) : 0.25;
+          for (let i = 0; i < beamSegs; i++) {
+            const u0 = (i / beamSegs) * Math.PI * 2;
+            const u1 = ((i + 1) / beamSegs) * Math.PI * 2;
+            const p0 = toCamSpace(mobiusPos(u0, c.v, c.h));
+            const p1 = toCamSpace(mobiusPos(u1, c.v, c.h));
+            const avgZ = (p0[2] + p1[2]) * 0.5;
+            const s0 = project(p0, cx, cy, scale);
+            const s1 = project(p1, cx, cy, scale);
+            if (c.species) {
+              drawList.push({ kind: 'line', depth: avgZ - 0.025, s0, s1, color: rgba(col, glowAlpha), width: glowW });
+            }
+            drawList.push({ kind: 'line', depth: avgZ - 0.028, s0, s1, color: rgba(col, trackAlpha), width: coreW });
+          }
+        }
+
+        // 6. Relativistic Particle Packets — in Head-On Mode, EVERY species fires from BOTH opposite sides!
+        const activeConduits = conduits.filter((c) => c.species !== null);
+        const maxStreams = Math.min(activeConduits.length, 8);
+        const zScale = Math.min(1.45, Math.sqrt(zoom));
+
+        for (let ci = 0; ci < maxStreams; ci++) {
+          const c = activeConduits[Math.floor((ci / maxStreams) * activeConduits.length)];
+          const sp = c.species;
+          const dirs = headOnMode ? [1, -1] : [sp.dir];
+          const stagger = (ci * 0.31) % 1;
+
+          for (const dSign of dirs) {
+            // In head-on mode, pairs of +1 / -1 packets of the SAME species reach u=0 simultaneously!
+            const bunches = headOnMode ? 2 : 3;
+            for (let b = 0; b < bunches; b++) {
+              const uHead = dSign * (beamPhase * sp.speedMul + stagger * Math.PI * 2 + (b / bunches) * Math.PI * 2);
+              const tailSteps = sp.id === 'photon' ? 8 : 6;
+              for (let t = 0; t < tailSteps; t++) {
+                const frac = 1 - t / tailSteps;
+                const ua = uHead - dSign * t * sp.tailLen;
+                const ub = uHead - dSign * (t + 1) * sp.tailLen;
+                const p0 = toCamSpace(mobiusPos(ua, c.v, c.h));
+                const p1 = toCamSpace(mobiusPos(ub, c.v, c.h));
+                const d = (p0[2] + p1[2]) * 0.5;
+                drawList.push({
+                  kind: 'line', depth: d - 0.042,
+                  s0: project(p0, cx, cy, scale), s1: project(p1, cx, cy, scale),
+                  color: rgba(sp.color, frac * 0.78),
+                  width: (sp.size * 1.1 + frac * sp.size * 1.2) * zScale,
+                });
+                drawList.push({
+                  kind: 'line', depth: d - 0.045,
+                  s0: project(p0, cx, cy, scale), s1: project(p1, cx, cy, scale),
+                  color: rgba([255, 255, 255], frac * 0.7),
+                  width: (0.85 + frac * (sp.size * 0.55)) * zScale,
+                });
+              }
+              const ph = toCamSpace(mobiusPos(uHead, c.v, c.h));
+              const pt = project(ph, cx, cy, scale);
+              drawList.push({
+                kind: 'dot', depth: ph[2] - 0.056,
+                x: pt[0], y: pt[1], r: sp.size * zScale,
+                color: 'rgba(255, 255, 255, 0.98)',
+                glow: rgba(sp.color, 0.72),
+              });
+            }
+          }
+        }
+
+        // Back-to-front painter's algorithm
+        drawList.sort((a, b) => b.depth - a.depth);
+        ctx.lineCap = 'round';
+        for (let k = 0; k < drawList.length; k++) {
+          const item = drawList[k];
+          if (item.kind === 'quad') {
+            const [a, b, c, d] = item.pts;
+            ctx.beginPath();
+            ctx.moveTo(a[0], a[1]); ctx.lineTo(b[0], b[1]); ctx.lineTo(c[0], c[1]); ctx.lineTo(d[0], d[1]);
+            ctx.closePath();
+            ctx.fillStyle = item.fill; ctx.fill();
+            ctx.strokeStyle = item.stroke; ctx.lineWidth = item.lw; ctx.stroke();
+          } else if (item.kind === 'line') {
+            ctx.beginPath();
+            ctx.moveTo(item.s0[0], item.s0[1]); ctx.lineTo(item.s1[0], item.s1[1]);
+            ctx.strokeStyle = item.color; ctx.lineWidth = item.width; ctx.stroke();
+          } else if (item.kind === 'dot') {
+            ctx.beginPath();
+            ctx.arc(item.x, item.y, item.r * 2.4, 0, Math.PI * 2);
+            ctx.fillStyle = item.glow; ctx.fill();
+            ctx.beginPath();
+            ctx.arc(item.x, item.y, item.r, 0, Math.PI * 2);
+            ctx.fillStyle = item.color; ctx.fill();
+          }
+        }
+
+        // 7. Bright white-hot collision core flare dead-center at u = 0
+        if (collisionFlash > 0.02) {
+          const pCol = toCamSpace([R, 0, 0]);
+          const sCol = project(pCol, cx, cy, scale);
+          const fr = (18 + (1 - collisionFlash) * 44) * zScale;
+          const fg = ctx.createRadialGradient(sCol[0], sCol[1], 1, sCol[0], sCol[1], fr);
+          fg.addColorStop(0, `rgba(255, 255, 255, ${collisionFlash * 0.98})`);
+          fg.addColorStop(0.32, rgba(collisionColor, collisionFlash * 0.68));
+          fg.addColorStop(1, 'rgba(0,0,0,0)');
+          ctx.fillStyle = fg;
+          ctx.beginPath();
+          ctx.arc(sCol[0], sCol[1], fr, 0, Math.PI * 2);
+          ctx.fill();
+        }
+
+        // Debris sparks flying out inside chamber
+        for (let i = sparks.length - 1; i >= 0; i--) {
+          const sp = sparks[i];
+          const p = toCamSpace([sp.x, sp.y, sp.z]);
+          const s = project(p, cx, cy, scale);
+          ctx.beginPath();
+          ctx.arc(s[0], s[1], sp.r * zScale, 0, Math.PI * 2);
+          ctx.fillStyle = rgba(sp.col, sp.life);
+          ctx.fill();
+        }
+
+        // Crisp subtle "COLLISION ZONE" tag hovering below the chamber when wide view
+        if (!chamberView) {
+          const lblP = project(toCamSpace([R, 0, -0.92]), cx, cy, scale);
+          ctx.save();
+          ctx.font = '600 11px ui-monospace, SFMono-Regular, Menlo, monospace';
+          ctx.textAlign = 'center';
+          ctx.fillStyle = 'rgba(226, 232, 240, 0.85)';
+          ctx.fillText(headOnMode ? '⇄ COLLISION ZONE' : 'DETECTOR CHAMBER', lblP[0], lblP[1]);
+          ctx.restore();
+        }
+      }
+
+      function triggerCollision(sp) {
+        totalCollisions += 1;
+        collisionFlash = 1;
+        shockwave = 0.02;
+
+        let label = `${sp.symbol} ⇄ ${sp.symbol} head-on hit`;
+        let col = sp.color;
+        if (!headOnMode) {
+          label = `${sp.symbol} detector pass`;
+        } else if (activeIds.has('electron') && activeIds.has('positron') && (sp.id === 'electron' || sp.id === 'positron')) {
+          label = 'e⁻ ⇄ e⁺ → 2γ annihilation!';
+          col = [244, 180, 255];
+        } else if (sp.id === 'lead') {
+          label = 'Pb ⇄ Pb → Quark-Gluon Plasma';
+          col = [255, 198, 86];
+        } else if (sp.id === 'proton') {
+          label = 'p⁺ ⇄ p⁺ → Higgs candidate jet';
+          col = [56, 212, 255];
+        } else if (sp.id === 'photon') {
+          label = 'γ ⇄ γ → e⁻e⁺ pair creation!';
+          col = [196, 181, 253];
+        } else if (sp.id === 'alpha') {
+          label = 'α ⇄ α → Nuclear breakup';
+          col = [251, 146, 60];
+        }
+
+        collisionColor = col;
+        eventBadge.textContent = label;
+        eventBadge.style.opacity = '0.95';
+        eventTimer = 1.4;
+        countBadge.textContent = `${totalCollisions.toLocaleString('en-US')} collisions`;
+
+        // Spawn flying sparks
+        const nSparks = headOnMode ? 18 : 9;
+        for (let i = 0; i < nSparks; i++) {
+          const theta = Math.random() * Math.PI * 2;
+          const phi = Math.acos(2 * Math.random() - 1);
+          const spd = 0.55 + Math.random() * 1.15;
+          sparks.push({
+            x: R, y: 0, z: 0,
+            vx: Math.sin(phi) * Math.cos(theta) * spd,
+            vy: Math.sin(phi) * Math.sin(theta) * spd * 0.65,
+            vz: Math.cos(phi) * spd,
+            life: 0.85 + Math.random() * 0.35,
+            r: 1.4 + Math.random() * 1.1,
+            col: i % 3 === 0 ? [255, 255, 255] : col,
+          });
+        }
+
+        // Spawn curved helical magnetic-field tracks inside the barrel detector!
+        const nTracks = headOnMode ? 7 : 3;
+        for (let i = 0; i < nTracks; i++) {
+          detectorTracks.push({
+            angle: Math.random() * Math.PI * 2,
+            curve: (Math.random() > 0.5 ? 1 : -1) * (0.55 + Math.random() * 0.9),
+            reach: 0.58 + Math.random() * 0.42,
+            yDrift: (Math.random() - 0.5) * 0.58,
+            life: 1.0,
+            color: i % 2 === 0 ? col : (activeSpecies()[Math.floor(Math.random() * activeSpecies().length)]?.color || col),
+          });
+        }
+        if (detectorTracks.length > 36) detectorTracks.splice(0, detectorTracks.length - 36);
+      }
+
+      // Animation loop
+      let lastTime = performance.now();
+      function tick(now) {
+        const dt = Math.min(0.05, (now - lastTime) / 1000);
+        lastTime = now;
+
+        yaw += (targetYaw - yaw) * Math.min(1, dt * 8);
+        pitch += (targetPitch - pitch) * Math.min(1, dt * 8);
+        zoom += (targetZoom - zoom) * Math.min(1, dt * 7);
+        for (let i = 0; i < 3; i++) {
+          camCenter[i] += (targetCenter[i] - camCenter[i]) * Math.min(1, dt * 7);
+        }
+
+        const active = activeSpecies();
+        if (beamSpeed > 0.01 && active.length > 0) {
+          beamPhase += dt * beamSpeed * 1.45;
+          // Exact head-on crossing check per active species!
+          for (let si = 0; si < active.length; si++) {
+            const sp = active[si];
+            const stagger = ((si * 0.31) % 1) * Math.PI * 2;
+            const cyc = Math.floor((beamPhase * sp.speedMul + stagger) / Math.PI);
+            if (lastHitCycle[sp.id] !== undefined && cyc !== lastHitCycle[sp.id]) {
+              triggerCollision(sp);
+            }
+            lastHitCycle[sp.id] = cyc;
+          }
+        }
+
+        collisionFlash = Math.max(0, collisionFlash - dt * 2.5);
+        if (shockwave > 0) {
+          shockwave += dt * 1.9;
+          if (shockwave >= 1) shockwave = 0;
+        }
+        if (eventTimer > 0) {
+          eventTimer -= dt;
+          if (eventTimer <= 0) eventBadge.style.opacity = '0';
+        }
+        for (let i = sparks.length - 1; i >= 0; i--) {
+          const s = sparks[i];
+          s.x += s.vx * dt; s.y += s.vy * dt; s.z += s.vz * dt;
+          s.life -= dt * 1.8;
+          if (s.life <= 0) sparks.splice(i, 1);
+        }
+        for (let i = detectorTracks.length - 1; i >= 0; i--) {
+          detectorTracks[i].life -= dt * 1.15;
+          if (detectorTracks[i].life <= 0) detectorTracks.splice(i, 1);
+        }
+
+        draw();
+        requestAnimationFrame(tick);
+      }
+
+      // Events
+      canvas.addEventListener('pointerdown', (e) => {
+        isDragging = true;
+        lastX = e.clientX;
+        lastY = e.clientY;
+        canvas.setPointerCapture(e.pointerId);
+        if (!userInteracted) {
+          userInteracted = true;
+          hint.style.opacity = '0';
+          hint.style.transition = 'opacity 0.4s ease';
+        }
+      });
+      canvas.addEventListener('pointermove', (e) => {
+        if (!isDragging) return;
+        const dx = e.clientX - lastX;
+        const dy = e.clientY - lastY;
+        lastX = e.clientX; lastY = e.clientY;
+        targetYaw += dx * 0.0085;
+        targetPitch = Math.max(-1.25, Math.min(1.25, targetPitch + dy * 0.0085));
+      });
+      const endDrag = () => { isDragging = false; };
+      canvas.addEventListener('pointerup', endDrag);
+      canvas.addEventListener('pointercancel', endDrag);
+      canvas.addEventListener('wheel', (e) => {
+        e.preventDefault();
+        targetZoom = Math.max(0.65, Math.min(2.8, targetZoom * (e.deltaY > 0 ? 0.92 : 1.09)));
+        if (!userInteracted) { userInteracted = true; hint.style.opacity = '0'; }
+      }, { passive: false });
+
+      speedInput.addEventListener('input', () => {
+        beamSpeed = parseFloat(speedInput.value);
+        updateReadout();
+      });
+      btnCollide.addEventListener('click', () => {
+        headOnMode = !headOnMode;
+        styleButtons();
+        updateReadout();
+      });
+      btnChamber.addEventListener('click', () => {
+        chamberView = !chamberView;
+        applyCameraMode();
+        styleButtons();
+        updateReadout();
+      });
+      btnCut.addEventListener('click', () => {
+        cutLevel += 1;
+        updateReadout();
+      });
+      btnXray.addEventListener('click', () => {
+        isXray = !isXray;
+        styleButtons();
+      });
+      btnReset.addEventListener('click', () => {
+        chamberView = false;
+        headOnMode = true;
+        applyCameraMode();
+        cutLevel = 1;
+        beamSpeed = 1.4;
+        speedInput.value = '1.4';
+        isXray = false;
+        totalCollisions = 0;
+        activeIds = new Set(['proton', 'lead']);
+        styleParticleBar();
+        styleButtons();
+        updateReadout();
+      });
+
+      window.addEventListener('resize', draw);
+
+      buildParticleBar();
+      styleButtons();
+      updateReadout();
+      requestAnimationFrame(tick);
+    })();
+  </script>
+</div></div>
+</body>
+</html>
